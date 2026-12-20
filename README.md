@@ -3,12 +3,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header.svg">
-  <img alt="Astha Adhikari — software engineering, artificial intelligence, and backend systems" src="./assets/header.svg" width="100%">
+  <img alt="Astha Adhikari — software engineering, AI, and backend systems" src="./assets/header.svg" width="100%">
 </picture>
 
-I enjoy the process of taking an idea from “what if?” to something that actually works. My interests span software engineering, AI, and backend systems, with a particular curiosity for how complex systems come together. Most of my learning happens through building, experimenting, and occasionally breaking things.
+### A little about me ✦
 
-## Engineering toolkit
+I enjoy taking an idea from **“what if?”** to something that actually works.
+My interests span software engineering, AI, and backend systems,
+with a curiosity for how complex systems come together.
+
+- ⚡ Learning through building, experimenting, and occasionally breaking things.
+- 🌱 Exploring intelligent systems, developer tools, and open-source development.
+- ☕ Usually fueled by curiosity, coffee, and one more line of code.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
