@@ -6,7 +6,7 @@
   <img alt="Astha Adhikari — software engineering, artificial intelligence, and backend systems" src="./assets/header.svg" width="100%">
 </picture>
 
-I am a B.Tech Computer Science and Engineering (Data Science) undergraduate, graduating in 2027, focused on software engineering, artificial intelligence, backend systems, and full-stack development.
+I enjoy the process of taking an idea from “what if?” to something that actually works. My interests span software engineering, AI, and backend systems, with a particular curiosity for how complex systems come together. Most of my learning happens through building, experimenting, and occasionally breaking things.
 
 ## Engineering toolkit
 
