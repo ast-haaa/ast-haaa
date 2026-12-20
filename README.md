@@ -31,9 +31,27 @@ I enjoy the process of taking an idea from “what if?” to something that actu
 </picture>
 
 <p align="center">
-  <a href="mailto:ast.haaa2005@gmail.com">Email</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/ast-haaa">GitHub</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/05ast/">LinkedIn</a>
+  <a href="mailto:ast.haaa2005@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-email-light.svg">
+      <img alt="Email" src="./assets/contact-email-dark.svg" width="34" height="34">
+    </picture>
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/ast-haaa">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-github-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-github-light.svg">
+      <img alt="GitHub" src="./assets/contact-github-dark.svg" width="34" height="34">
+    </picture>
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/05ast/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-linkedin-light.svg">
+      <img alt="LinkedIn" src="./assets/contact-linkedin-dark.svg" width="34" height="34">
+    </picture>
+  </a>
 </p>
