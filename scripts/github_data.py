@@ -110,24 +110,44 @@ def fetch_github_snapshot(username: str, token: str | None = None) -> dict[str, 
     """Fetch user metadata, owned non-fork repository languages, and contribution calendars."""
     token = token or os.environ.get("GITHUB_TOKEN") or None
 
-    user = _get_json(f"https://api.github.com/users/{username}", token=token)
-    if not isinstance(user, dict) or "login" not in user:
-        raise GitHubDataError(f"Unexpected user payload for {username}")
-
+    user: dict[str, Any] = {}
     repos: list[dict[str, Any]] = []
-    for page in range(1, 11):
-        batch = _get_json(
-            f"https://api.github.com/users/{username}/repos?per_page=100&type=owner&sort=pushed&page={page}",
-            token=token,
-        )
-        if not isinstance(batch, list):
-            raise GitHubDataError("Unexpected repos payload")
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
+    try:
+        user = _get_json(f"https://api.github.com/users/{username}", token=token)
+        if not isinstance(user, dict) or "login" not in user:
+            raise GitHubDataError(f"Unexpected user payload for {username}")
+
+        for page in range(1, 11):
+            batch = _get_json(
+                f"https://api.github.com/users/{username}/repos?per_page=100&type=owner&sort=pushed&page={page}",
+                token=token,
+            )
+            if not isinstance(batch, list):
+                raise GitHubDataError("Unexpected repos payload")
+            repos.extend(batch)
+            if len(batch) < 100:
+                break
+    except GitHubDataError:
+        # Public HTML remains available when the REST API is rate-limited.
+        # Keep a conservative metadata fallback; languages are omitted when
+        # they cannot be verified.
+        public_repos: int | None = None
+        created_at = ""
+        try:
+            profile_html = _http_get(f"https://github.com/{username}", is_api=False)
+            repo_match = re.search(
+                r'<meta name="description" content="[^"]* has (\d+) repositories available',
+                profile_html,
+                re.IGNORECASE,
+            )
+            if repo_match:
+                public_repos = int(repo_match.group(1))
+        except GitHubDataError:
+            pass
+        user = {"login": username, "public_repos": public_repos, "created_at": created_at}
 
     lang_totals: dict[str, int] = {}
-    for repo in repos:
+    for repo in repos[:12]:
         if repo.get("fork"):
             continue
         if repo.get("size", 0) <= 0:
@@ -135,11 +155,16 @@ def fetch_github_snapshot(username: str, token: str | None = None) -> dict[str, 
         lang_url = repo.get("languages_url")
         if not lang_url:
             continue
-        langs = _get_json(lang_url, token=token)
-        if isinstance(langs, dict):
-            for lang, byte_count in langs.items():
-                if isinstance(byte_count, int) and byte_count > 0:
-                    lang_totals[lang] = lang_totals.get(lang, 0) + byte_count
+        try:
+            langs = _get_json(lang_url, token=token)
+            if isinstance(langs, dict):
+                for lang, byte_count in langs.items():
+                    if isinstance(byte_count, int) and byte_count > 0:
+                        lang_totals[lang] = lang_totals.get(lang, 0) + byte_count
+        except GitHubDataError:
+            # Public API rate limits vary by runner. Preserve repository and
+            # contribution data and omit languages rather than failing the whole snapshot.
+            break
 
     rolling_html = _http_get(f"https://github.com/users/{username}/contributions", is_api=False)
     rolling_days = parse_contribution_html(rolling_html)
@@ -306,7 +331,7 @@ def compute_metrics(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "username": user.get("login", "ast-haaa"),
-        "public_repos": int(user.get("public_repos", len(repos))),
+        "public_repos": int(user.get("public_repos")) if isinstance(user.get("public_repos"), int) else None,
         "owned_repos": len(owned_repos),
         "active_repos_year": active_repos_year,
         "since_label": since_label,

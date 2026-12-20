@@ -103,7 +103,7 @@
         50%, 100% { fill-opacity: 0; }
       }
 
-      /* Live status dot & ambient sparkle */
+      /* Live status dot and ambient sparkle */
       .status-pulse {
         animation: pulseDot 2.8s ease-in-out infinite;
       }

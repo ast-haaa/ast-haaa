@@ -1,0 +1,42 @@
+name: Update GitHub profile assets
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate static and live assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/static_assets.py
+          python scripts/profile_assets.py
+
+      - name: Commit only when assets changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets scripts
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            git commit -m "chore: refresh GitHub profile assets"
+            git push
+          else
+            echo "Generated assets are unchanged."
+          fi
