@@ -16,7 +16,7 @@ I am a B.Tech Computer Science and Engineering (Data Science) undergraduate, gra
   <img alt="Languages, frontend, backend, data, intelligent systems, and platform technologies" src="./assets/stack-dark.svg" width="100%">
 </picture>
 
-## GitHub dashboard
+## Development Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
@@ -30,28 +30,10 @@ I am a B.Tech Computer Science and Engineering (Data Science) undergraduate, gra
   <img alt="Animated GitHub contribution activity" src="./assets/contributions-dark.svg" width="100%">
 </picture>
 
-<div align="center">
-  <a href="mailto:ast.haaa2005@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-email-light.svg">
-      <img alt="Email" src="./assets/contact-email-dark.svg" width="226">
-    </picture>
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/ast-haaa">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-github-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-github-light.svg">
-      <img alt="GitHub" src="./assets/contact-github-dark.svg" width="178">
-    </picture>
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/05ast/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/contact-linkedin-light.svg">
-      <img alt="LinkedIn" src="./assets/contact-linkedin-dark.svg" width="190">
-    </picture>
-  </a>
-</div>
+<p align="center">
+  <a href="mailto:ast.haaa2005@gmail.com">Email</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ast-haaa">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/05ast/">LinkedIn</a>
+</p>

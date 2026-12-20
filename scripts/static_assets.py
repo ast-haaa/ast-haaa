@@ -34,6 +34,46 @@ def _color_map(theme: str) -> dict[str, str]:
 
 
 def _icon(name: str, color: str) -> str:
+    if name == "React":
+        return (
+            f'<circle cx="12" cy="12" r="2" fill="{color}"/>'
+            f'<ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="{color}" stroke-width="1.2"/>'
+            f'<ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(60 12 12)"/>'
+            f'<ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(120 12 12)"/>'
+        )
+    if name in {"JavaScript", "TypeScript"}:
+        letters = "JS" if name == "JavaScript" else "TS"
+        text_color = "#111827" if name == "JavaScript" else "#ffffff"
+        return (
+            f'<rect x="3" y="3" width="18" height="18" rx="3" fill="{color}"/>'
+            f'<text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" '
+            f'font-size="8.5" font-weight="800" fill="{text_color}">{letters}</text>'
+        )
+    if name == "Python":
+        return (
+            '<path d="M12 3c-4 0-3.8 1.7-3.8 1.7v2h3.8v.7H6.2S3 7.7 3 12s2.8 4.1 2.8 4.1h1.7v-2S7.4 12 9.8 12h3.9s2.5 0 2.5-2.4V5.4S16.5 3 12 3zm-2 1.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z" fill="#3776AB"/>'
+            '<path d="M12 21c4 0 3.8-1.7 3.8-1.7v-2H12v-.7h5.8S21 16.3 21 12s-2.8-4.1-2.8-4.1h-1.7v2s.1 2.1-2.3 2.1H10.3S7.8 12 7.8 14.4v4.2S7.5 21 12 21zm2-1.2a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z" fill="#FFD43B"/>'
+        )
+    if name == "Docker":
+        return (
+            f'<rect x="3.5" y="10" width="3" height="3" rx=".5" fill="{color}"/>'
+            f'<rect x="7" y="10" width="3" height="3" rx=".5" fill="{color}"/>'
+            f'<rect x="10.5" y="10" width="3" height="3" rx=".5" fill="{color}"/>'
+            f'<rect x="7" y="6.5" width="3" height="3" rx=".5" fill="{color}"/>'
+            f'<rect x="10.5" y="6.5" width="3" height="3" rx=".5" fill="{color}"/>'
+            f'<path d="M3 13.5h14c1.2 0 2.1-.7 2.7-1.7.8 1 1.2 2.2.9 3.4-.5 2.4-2.8 4.1-6.7 4.1C8.3 19.3 4 17.2 3 13.5z" fill="{color}"/>'
+        )
+    if name == "Git":
+        return (
+            f'<rect x="5" y="5" width="14" height="14" rx="2" transform="rotate(45 12 12)" fill="{color}"/>'
+            '<path d="M8.5 7.5 15 14m-3-3v5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>'
+            '<circle cx="12" cy="11" r="1.2" fill="#fff"/><circle cx="12" cy="16" r="1.2" fill="#fff"/>'
+        )
+    if name == "Java":
+        return (
+            f'<path d="M7 14h9c0 3-2 5-4.5 5S7 17 7 14z" fill="none" stroke="{color}" stroke-width="1.5"/>'
+            f'<path d="M9.5 12c-1-1.3 1-2.2.2-3.8M13 12c-1-1.2 1-2.1.2-3.5" fill="none" stroke="#f89820" stroke-width="1.4" stroke-linecap="round"/>'
+        )
     letters = "".join(part[0] for part in name.split())[:2].upper()
     return (
         f'<rect x="2" y="2" width="20" height="20" rx="5" fill="{color}" opacity="0.12"/>'
@@ -50,41 +90,73 @@ def build_stack_svg(theme: str) -> str:
     border = "#242c38" if dark else "#d8dee4"
     fg = "#e6edf3" if dark else "#1f2328"
     muted = "#8b949e" if dark else "#57606a"
-    ai = "#161b22" if dark else "#f1f5f9"
-    ai_border = "#30363d" if dark else "#cbd5e1"
     colors = _color_map(theme)
-    width, height = 760, 372
+    width, height = 760, 332
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
         'role="img" aria-label="Technology stack and expertise">',
         "  <style>",
         '    .mono { font-family: "JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace; }',
         '    .sans { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }',
+        "    .tool { transition: opacity .2s ease; }",
+        "    .tool-dot { animation: breathe 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }",
+        "    @keyframes breathe { 0%,100% { opacity:.55 } 50% { opacity:1 } }",
+        "    @media (prefers-reduced-motion: reduce) { .tool-dot { animation:none } }",
         "  </style>",
-        f'  <rect x="1" y="1" width="758" height="370" rx="12" fill="{bg}" stroke="{border}"/>',
+        f'  <rect x="1" y="1" width="758" height="{height-2}" rx="12" fill="{bg}" stroke="{border}"/>',
     ]
-    y = 24
-    for index, (category, names) in enumerate(CATEGORIES):
+
+    parts += [
+        f'  <text x="24" y="38" class="sans" font-size="19" font-weight="700" fill="{fg}">Languages and Tools</text>',
+        f'  <text x="736" y="38" text-anchor="end" class="mono" font-size="9" fill="{muted}" letter-spacing="1">ENGINEERING TOOLKIT</text>',
+        f'  <line x1="24" y1="52" x2="736" y2="52" stroke="{border}"/>',
+    ]
+
+    y = 68
+    row_h = 42
+    for category, names in CATEGORIES:
+        label_x = 24
+        label_width = 84
+        label_y = y + 18
         is_ai = category == "INTELLIGENCE"
-        row_h = 58 if is_ai else 48
-        label_x = 16
-        chips_y = y + 18
-        chips_h = 30
-        content_x = 104
-        available = width - content_x - 16
+        label_color = "#a78bfa" if is_ai else muted
+        parts.append(
+            f'  <text x="{label_x}" y="{label_y}" class="mono" font-size="8.5" font-weight="700" '
+            f'fill="{label_color}" letter-spacing=".8">{category}</text>'
+        )
+
+        content_x = label_x + label_width
         gap = 7
-        chip_w = (available - gap * (len(names) - 1)) / len(names)
-        parts.append(f'  <text x="{label_x}" y="{y + 3}" class="mono" font-size="9.5" font-weight="700" fill="{muted}" letter-spacing="1.2">{category}</text>')
+        available = width - content_x - 24
+        cols = len(names)
+        chip_w = (available - gap * (cols - 1)) / cols
+        if chip_w < 74:
+            cols = 5
+            chip_w = (available - gap * (cols - 1)) / cols
+
         for j, name in enumerate(names):
-            x = content_x + j * (chip_w + gap)
+            row = j // cols
+            col = j % cols
+            x = content_x + col * (chip_w + gap)
+            chip_y = y - 1 + row * 34
             accent = colors[name]
-            fill = ai if is_ai else panel
-            stroke = ai_border if is_ai else border
+            fill = "#161b22" if is_ai and dark else ("#f1f5f9" if is_ai else panel)
+            stroke = "#7c3aed" if is_ai and dark else ("#c4b5fd" if is_ai else border)
+            compact = chip_w < 102
+            font_size = "8.5" if compact else "9.5"
+            if len(name) > 12:
+                font_size = "7.2"
+            elif len(name) > 9:
+                font_size = "7.8"
+            icon_x = x + 7
+            text_x = x + 34
+            text_width = chip_w - 40
             parts.append(
-                f'  <g>'
-                f'<rect x="{x:.1f}" y="{chips_y}" width="{chip_w:.1f}" height="{chips_h}" rx="8" fill="{fill}" stroke="{stroke}"/>'
-                f'<g transform="translate({x + 7:.1f},{chips_y + 5:.1f}) scale(.83)">{_icon(name, accent)}</g>'
-                f'<text x="{x + 34:.1f}" y="{chips_y + 19.5:.1f}" class="sans" font-size="10.5" font-weight="600" fill="{fg}">{name}</text>'
+                f'  <g class="tool">'
+                f'<rect x="{x:.1f}" y="{chip_y}" width="{chip_w:.1f}" height="30" rx="7" fill="{fill}" stroke="{stroke}" stroke-width=".8"/>'
+                f'<g transform="translate({icon_x:.1f},{chip_y+3:.1f}) scale(.77)">{_icon(name, accent)}</g>'
+                f'<text x="{text_x:.1f}" y="{chip_y+19:.1f}" class="sans" font-size="{font_size}" font-weight="600" fill="{fg}">{name}</text>'
+                f'<circle class="tool-dot" cx="{x+chip_w-6:.1f}" cy="{chip_y+6:.1f}" r="1.5" fill="{accent}" opacity=".7"/>'
                 f'</g>'
             )
         y += row_h

@@ -24,84 +24,71 @@ def esc(value: Any) -> str:
 def build_stats_svg(metrics: dict[str, Any], theme: str) -> str:
     dark = theme == "dark"
     bg = "#0d1117" if dark else "#ffffff"
-    panel = "#11161d" if dark else "#f6f8fa"
     border = "#242c38" if dark else "#d8dee4"
     fg = "#e6edf3" if dark else "#1f2328"
     muted = "#8b949e" if dark else "#57606a"
-    blue = "#79c0ff" if dark else "#0969da"
     green = "#39d353" if dark else "#1a7f37"
-    orange = "#f2cc60" if dark else "#9a6700"
-    violet = "#b18cff" if dark else "#8250df"
-    width, height = 760, 286
+    width = 760
+    languages = metrics.get("languages") or []
+    height = 178 if languages else 118
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
-        'role="img" aria-label="GitHub development dashboard">',
+        'role="img" aria-label="GitHub development activity">',
         "  <style>",
         '    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}',
         '    .mono{font-family:"JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace}',
         "  </style>",
-        f'  <rect x="1" y="1" width="758" height="284" rx="12" fill="{bg}" stroke="{border}"/>',
-        f'  <text x="24" y="34" class="mono" font-size="10" fill="{muted}" letter-spacing="1.2">GITHUB / ACTIVITY</text>',
-        f'  <text x="736" y="34" text-anchor="end" class="mono" font-size="10" fill="{green}">LIVE · {esc(metrics["since_label"])}</text>',
+        f'  <rect x="1" y="1" width="758" height="{height-2}" rx="12" fill="{bg}" stroke="{border}"/>',
+        f'  <text x="24" y="34" class="mono" font-size="9.5" fill="{muted}" letter-spacing="1.2">DEVELOPMENT / ACTIVITY</text>',
+        f'  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="{muted}">UPDATED {esc(metrics["as_of"])}</text>',
     ]
 
-    cards = [
-        ("CONTRIBUTIONS", metrics["all_time_total"], green),
-        ("CURRENT STREAK", metrics["current_streak"], blue),
-        ("LONGEST STREAK", metrics["longest_streak"], violet),
+    metric_values = [
+        ("365 DAYS", metrics["rolling_total"]),
+        ("CURRENT STREAK", metrics["current_streak"]),
+        ("LONGEST STREAK", metrics["longest_streak"]),
     ]
     if metrics.get("public_repos") is not None:
-        cards.append(("PUBLIC REPOS", metrics["public_repos"], orange))
-    card_w, gap = 168, 10
-    start_x = 24
-    for i, (label, value, accent) in enumerate(cards):
-        x = start_x + i * (card_w + gap)
+        metric_values.append(("PUBLIC REPOS", metrics["public_repos"]))
+
+    metric_w = 712 / len(metric_values)
+    for i, (label, value) in enumerate(metric_values):
+        x = 24 + i * metric_w
+        if i > 0:
+            parts.append(
+                f'  <line x1="{x:.1f}" y1="55" x2="{x:.1f}" y2="96" stroke="{border}" stroke-width="1"/>'
+            )
         parts += [
-            f'  <rect x="{x}" y="50" width="{card_w}" height="72" rx="9" fill="{panel}" stroke="{border}"/>',
-            f'  <circle cx="{x+18}" cy="70" r="3" fill="{accent}"/>',
-            f'  <text x="{x+16}" y="92" class="mono" font-size="24" font-weight="700" fill="{accent}">{esc(value)}</text>',
-            f'  <text x="{x+16}" y="108" class="mono" font-size="8.5" fill="{muted}" letter-spacing=".8">{label}</text>',
+            f'  <text x="{x:.1f}" y="79" class="sans" font-size="29" font-weight="700" fill="{green if i == 0 else fg}">{esc(value)}</text>',
+            f'  <text x="{x:.1f}" y="99" class="mono" font-size="8.5" fill="{muted}" letter-spacing=".7">{label}</text>',
         ]
 
-    parts += [
-        f'  <rect x="24" y="138" width="454" height="124" rx="9" fill="{panel}" stroke="{border}"/>',
-        f'  <text x="40" y="161" class="mono" font-size="9" fill="{muted}" letter-spacing=".9">12-MONTH CONTRIBUTIONS</text>',
-    ]
-    months = metrics["months"]
-    max_count = max([m["count"] for m in months] or [1])
-    chart_x, chart_y, chart_w, chart_h = 40, 170, 422, 68
-    for i, month in enumerate(months):
-        slot = chart_w / len(months)
-        bar_w = 18
-        x = chart_x + i * slot + (slot - bar_w) / 2
-        count = month["count"]
-        bar_h = round((count / max_count) * 54) if max_count else 0
-        y = chart_y + 54 - bar_h
-        parts += [
-            f'  <rect x="{x:.1f}" y="{y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{green}" opacity="{0.48 if count == 0 else 0.92}"/>',
-            f'  <text x="{x+bar_w/2:.1f}" y="243" text-anchor="middle" class="mono" font-size="8" fill="{muted}">{month["label"]}</text>',
-        ]
-
-    parts += [
-        f'  <rect x="492" y="138" width="244" height="124" rx="9" fill="{panel}" stroke="{border}"/>',
-        f'  <text x="508" y="161" class="mono" font-size="9" fill="{muted}" letter-spacing=".9">LANGUAGE DISTRIBUTION</text>',
-    ]
-    languages = metrics["languages"][:5]
     if languages:
-        y = 178
-        for lang in languages:
-            pct = lang["pct"]
+        parts.append(f'  <line x1="24" y1="112" x2="736" y2="112" stroke="{border}" stroke-width="1"/>')
+        parts.append(f'  <text x="24" y="131" class="mono" font-size="8" fill="{muted}" letter-spacing=".8">LANGUAGES</text>')
+        bar_x, bar_y, bar_w, bar_h = 106, 124, 630, 7
+        cursor = bar_x
+        segments = languages[:5]
+        for lang in segments:
+            seg_w = bar_w * lang["pct"] / 100
+            parts.append(
+                f'  <rect x="{cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" '
+                f'rx="3.5" fill="{esc(lang["color"])}"/>'
+            )
+            cursor += seg_w
+        legend_y = 158
+        legend_x = 106
+        for i, lang in enumerate(segments):
+            if i > 0:
+                legend_x += 112
+            if legend_x > 700:
+                break
             parts += [
-                f'  <circle cx="512" cy="{y+4}" r="3" fill="{esc(lang["color"])}"/>',
-                f'  <text x="521" y="{y+7}" class="sans" font-size="9.5" fill="{fg}">{esc(lang["name"])}</text>',
-                f'  <rect x="596" y="{y}" width="112" height="6" rx="3" fill="{border}"/>',
-                f'  <rect x="596" y="{y}" width="{112*pct/100:.1f}" height="6" rx="3" fill="{esc(lang["color"])}"/>',
-                f'  <text x="722" y="{y+7}" text-anchor="end" class="mono" font-size="8.5" fill="{muted}">{pct:.1f}%</text>',
+                f'  <circle cx="{legend_x}" cy="{legend_y-3}" r="2.5" fill="{esc(lang["color"])}"/>',
+                f'  <text x="{legend_x+7}" y="{legend_y}" class="sans" font-size="8.5" fill="{fg}">{esc(lang["name"])}</text>',
+                f'  <text x="{legend_x+7}" y="{legend_y+11}" class="mono" font-size="7.5" fill="{muted}">{lang["pct"]:.1f}%</text>',
             ]
-            y += 17
-    else:
-        parts.append(f'  <text x="508" y="190" class="mono" font-size="10" fill="{muted}">Not available</text>')
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -110,7 +97,6 @@ def build_stats_svg(metrics: dict[str, Any], theme: str) -> str:
 def build_contribution_svg(metrics: dict[str, Any], theme: str) -> str:
     dark = theme == "dark"
     bg = "#0d1117" if dark else "#ffffff"
-    panel = "#11161d" if dark else "#f6f8fa"
     border = "#242c38" if dark else "#d8dee4"
     fg = "#e6edf3" if dark else "#1f2328"
     muted = "#8b949e" if dark else "#57606a"
@@ -119,72 +105,73 @@ def build_contribution_svg(metrics: dict[str, Any], theme: str) -> str:
         [empty, "#0e4429", "#006d32", "#26a641", "#39d353"]
         if dark else [empty, "#9be9a8", "#40c463", "#30a14e", "#216e39"]
     )
-    width, height = 760, 228
+    width, height = 760, 208
     days = {d["date"]: d for d in metrics["rolling_days"]}
-    today = date.today()
+    today = date.fromisoformat(metrics["as_of"]) if metrics.get("as_of") else date.today()
     start = today - timedelta(days=364)
-    # Align Sunday at the beginning of the first week.
-    start -= timedelta(days=start.weekday() + 1 if start.weekday() != 6 else 0)
+    sunday_offset = (start.weekday() + 1) % 7
+    start -= timedelta(days=sunday_offset)
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
         'role="img" aria-label="Animated GitHub contribution activity map">',
         "  <style>",
-        "    .cell{animation:reveal 5.8s ease-in-out infinite}",
-        "    @keyframes reveal{0%,8%{opacity:.18}18%,92%{opacity:1}100%{opacity:.18}}",
-        "    .snake{animation:snake 8s linear infinite}",
-        "    @keyframes snake{0%{stroke-dashoffset:1200;opacity:0}12%{opacity:.9}78%{stroke-dashoffset:0;opacity:.9}92%,100%{stroke-dashoffset:0;opacity:0}}",
-        "    @media(prefers-reduced-motion:reduce){.cell,.snake{animation:none!important}}",
+        "    .active{animation:traverse 8s ease-in-out infinite}",
+        "    @keyframes traverse{0%,74%,100%{opacity:.72}82%{opacity:1;stroke-width:1.6}}",
+        "    @media(prefers-reduced-motion:reduce){.active{animation:none!important}}",
         '    .mono{font-family:"JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace}',
         "  </style>",
-        f'  <rect x="1" y="1" width="758" height="226" rx="12" fill="{bg}" stroke="{border}"/>',
+        f'  <rect x="1" y="1" width="758" height="{height-2}" rx="12" fill="{bg}" stroke="{border}"/>',
         f'  <text x="24" y="34" class="mono" font-size="10" fill="{muted}" letter-spacing="1.2">CONTRIBUTION / 365 DAYS</text>',
         f'  <text x="736" y="34" text-anchor="end" class="mono" font-size="10" fill="{fg}">{esc(metrics["rolling_total"])} in the last year</text>',
     ]
-    grid_x, grid_y, cell, gap = 54, 64, 10, 3
-    # Month labels are aligned to each Sunday-started week.
-    last_month = None
-    snake_points: list[str] = []
+    grid_x, grid_y, cell, gap = 54, 64, 9, 4
+    labeled_months: set[str] = set()
+    active_index = 0
+    total_active = sum(1 for d in metrics["rolling_days"] if d["count"] > 0)
     for week in range(53):
         week_date = start + timedelta(days=week * 7)
-        month = week_date.strftime("%b")
-        if month != last_month:
-            parts.append(f'  <text x="{grid_x + week*(cell+gap)}" y="54" class="mono" font-size="8" fill="{muted}">{month}</text>')
-            last_month = month
+        month_for_label = None
         for weekday in range(7):
             cur = week_date + timedelta(days=weekday)
             if cur > today:
                 continue
+            month_key = f"{cur.year}-{cur.month}"
+            if cur.day <= 7 and month_key not in labeled_months:
+                month_for_label = cur.strftime("%b")
+                labeled_months.add(month_key)
             iso = cur.isoformat()
             data = days.get(iso)
             level = int(data["level"]) if data else 0
             level = max(0, min(4, level))
             x = grid_x + week * (cell + gap)
             y = grid_y + weekday * (cell + gap)
-            delay = (week * 7 + weekday) * 0.012
+            class_name = " active" if level > 0 else ""
+            stroke = ""
+            style = ""
+            if level > 0:
+                delay = 8 * active_index / max(total_active, 1)
+                style = f' style="animation-delay:-{delay:.3f}s"'
+                stroke = ' stroke="#79c0ff" stroke-width=".5"'
+                active_index += 1
             parts.append(
-                f'  <rect class="cell" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" '
-                f'fill="{levels[level]}" style="animation-delay:{delay:.3f}s">'
+                f'  <rect class="cell{class_name}" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" '
+                f'fill="{levels[level]}"{stroke}{style}>'
                 f'<title>{iso}: {data["count"] if data else 0} contributions</title></rect>'
             )
-            if level > 0:
-                snake_points.append(f"{x+cell/2},{y+cell/2}")
-
-    if snake_points:
-        parts.append(
-            f'  <polyline class="snake" points="{" ".join(snake_points[-90:])}" fill="none" '
-            f'stroke="#79c0ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" '
-            'stroke-dasharray="1200" stroke-dashoffset="1200" opacity="0"/>'
-        )
+        if month_for_label:
+            parts.append(
+                f'  <text x="{grid_x + week*(cell+gap)}" y="54" class="mono" font-size="8" fill="{muted}">{month_for_label}</text>'
+            )
 
     parts += [
-        f'  <text x="54" y="205" class="mono" font-size="8.5" fill="{muted}">LESS</text>',
+        f'  <text x="54" y="190" class="mono" font-size="8" fill="{muted}">LESS</text>',
     ]
-    lx = 92
+    lx = 88
     for i, color in enumerate(levels):
-        parts.append(f'  <rect x="{lx+i*14}" y="197" width="10" height="10" rx="2" fill="{color}"/>')
-    parts.append(f'  <text x="{lx+62}" y="205" class="mono" font-size="8.5" fill="{muted}">MORE</text>')
-    parts.append(f'  <text x="736" y="205" text-anchor="end" class="mono" font-size="8.5" fill="{muted}">ast-haaa</text>')
+        parts.append(f'  <rect x="{lx+i*13}" y="182" width="9" height="9" rx="2" fill="{color}"/>')
+    parts.append(f'  <text x="{lx+64}" y="190" class="mono" font-size="8" fill="{muted}">MORE</text>')
+    parts.append(f'  <text x="736" y="190" text-anchor="end" class="mono" font-size="8" fill="{muted}">ast-haaa</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 

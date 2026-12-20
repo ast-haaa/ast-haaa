@@ -93,7 +93,7 @@ def parse_contribution_html(html: str) -> dict[str, dict[str, int]]:
         count = 0
         if id_m and id_m.group(1) in tooltips:
             tip = tooltips[id_m.group(1)].strip()
-            count_m = re.match(r"(\d[\d,]*)\s+contribution", tip)
+            count_m = re.match(r"(\d[\d,]*)\s+contributions?", tip, re.IGNORECASE)
             if count_m:
                 count = int(count_m.group(1).replace(",", ""))
         elif level > 0:
@@ -142,12 +142,18 @@ def fetch_github_snapshot(username: str, token: str | None = None) -> dict[str, 
             )
             if repo_match:
                 public_repos = int(repo_match.group(1))
+            joined_match = re.search(
+                r"Joined on ([A-Z][a-z]+ \d{1,2}, \d{4})",
+                profile_html,
+            )
+            if joined_match:
+                created_at = datetime.strptime(joined_match.group(1), "%b %d, %Y").date().isoformat()
         except GitHubDataError:
             pass
         user = {"login": username, "public_repos": public_repos, "created_at": created_at}
 
     lang_totals: dict[str, int] = {}
-    for repo in repos[:12]:
+    for repo in repos:
         if repo.get("fork"):
             continue
         if repo.get("size", 0) <= 0:
@@ -331,6 +337,7 @@ def compute_metrics(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "username": user.get("login", "ast-haaa"),
+        "as_of": today_iso,
         "public_repos": int(user.get("public_repos")) if isinstance(user.get("public_repos"), int) else None,
         "owned_repos": len(owned_repos),
         "active_repos_year": active_repos_year,

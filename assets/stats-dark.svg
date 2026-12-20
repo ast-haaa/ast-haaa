@@ -1,54 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="GitHub development dashboard">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 118" width="760" height="118" role="img" aria-label="GitHub development activity">
   <style>
     .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
     .mono{font-family:"JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace}
   </style>
-  <rect x="1" y="1" width="758" height="284" rx="12" fill="#0d1117" stroke="#242c38"/>
-  <text x="24" y="34" class="mono" font-size="10" fill="#8b949e" letter-spacing="1.2">GITHUB / ACTIVITY</text>
-  <text x="736" y="34" text-anchor="end" class="mono" font-size="10" fill="#39d353">LIVE · </text>
-  <rect x="24" y="50" width="168" height="72" rx="9" fill="#11161d" stroke="#242c38"/>
-  <circle cx="42" cy="70" r="3" fill="#39d353"/>
-  <text x="40" y="92" class="mono" font-size="24" font-weight="700" fill="#39d353">229</text>
-  <text x="40" y="108" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".8">CONTRIBUTIONS</text>
-  <rect x="202" y="50" width="168" height="72" rx="9" fill="#11161d" stroke="#242c38"/>
-  <circle cx="220" cy="70" r="3" fill="#79c0ff"/>
-  <text x="218" y="92" class="mono" font-size="24" font-weight="700" fill="#79c0ff">5</text>
-  <text x="218" y="108" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".8">CURRENT STREAK</text>
-  <rect x="380" y="50" width="168" height="72" rx="9" fill="#11161d" stroke="#242c38"/>
-  <circle cx="398" cy="70" r="3" fill="#b18cff"/>
-  <text x="396" y="92" class="mono" font-size="24" font-weight="700" fill="#b18cff">7</text>
-  <text x="396" y="108" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".8">LONGEST STREAK</text>
-  <rect x="558" y="50" width="168" height="72" rx="9" fill="#11161d" stroke="#242c38"/>
-  <circle cx="576" cy="70" r="3" fill="#f2cc60"/>
-  <text x="574" y="92" class="mono" font-size="24" font-weight="700" fill="#f2cc60">24</text>
-  <text x="574" y="108" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".8">PUBLIC REPOS</text>
-  <rect x="24" y="138" width="454" height="124" rx="9" fill="#11161d" stroke="#242c38"/>
-  <text x="40" y="161" class="mono" font-size="9" fill="#8b949e" letter-spacing=".9">12-MONTH CONTRIBUTIONS</text>
-  <rect x="48.6" y="222" width="18" height="2" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="57.6" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Jan</text>
-  <rect x="83.7" y="219" width="18" height="5" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="92.7" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Feb</text>
-  <rect x="118.9" y="215" width="18" height="9" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="127.9" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Mar</text>
-  <rect x="154.1" y="222" width="18" height="2" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="163.1" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Apr</text>
-  <rect x="189.2" y="219" width="18" height="5" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="198.2" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">May</text>
-  <rect x="224.4" y="209" width="18" height="15" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="233.4" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Jun</text>
-  <rect x="259.6" y="224" width="18" height="0" rx="3" fill="#39d353" opacity="0.48"/>
-  <text x="268.6" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Jul</text>
-  <rect x="294.7" y="224" width="18" height="0" rx="3" fill="#39d353" opacity="0.48"/>
-  <text x="303.7" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Aug</text>
-  <rect x="329.9" y="221" width="18" height="3" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="338.9" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Sep</text>
-  <rect x="365.1" y="170" width="18" height="54" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="374.1" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Oct</text>
-  <rect x="400.2" y="170" width="18" height="54" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="409.2" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Nov</text>
-  <rect x="435.4" y="173" width="18" height="51" rx="3" fill="#39d353" opacity="0.92"/>
-  <text x="444.4" y="243" text-anchor="middle" class="mono" font-size="8" fill="#8b949e">Dec</text>
-  <rect x="492" y="138" width="244" height="124" rx="9" fill="#11161d" stroke="#242c38"/>
-  <text x="508" y="161" class="mono" font-size="9" fill="#8b949e" letter-spacing=".9">LANGUAGE DISTRIBUTION</text>
-  <text x="508" y="190" class="mono" font-size="10" fill="#8b949e">Not available</text>
+  <rect x="1" y="1" width="758" height="116" rx="12" fill="#0d1117" stroke="#242c38"/>
+  <text x="24" y="34" class="mono" font-size="9.5" fill="#8b949e" letter-spacing="1.2">DEVELOPMENT / ACTIVITY</text>
+  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="#8b949e">UPDATED 2026-12-20</text>
+  <text x="24.0" y="79" class="sans" font-size="29" font-weight="700" fill="#39d353">233</text>
+  <text x="24.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">365 DAYS</text>
+  <line x1="202.0" y1="55" x2="202.0" y2="96" stroke="#242c38" stroke-width="1"/>
+  <text x="202.0" y="79" class="sans" font-size="29" font-weight="700" fill="#e6edf3">5</text>
+  <text x="202.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">CURRENT STREAK</text>
+  <line x1="380.0" y1="55" x2="380.0" y2="96" stroke="#242c38" stroke-width="1"/>
+  <text x="380.0" y="79" class="sans" font-size="29" font-weight="700" fill="#e6edf3">7</text>
+  <text x="380.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">LONGEST STREAK</text>
+  <line x1="558.0" y1="55" x2="558.0" y2="96" stroke="#242c38" stroke-width="1"/>
+  <text x="558.0" y="79" class="sans" font-size="29" font-weight="700" fill="#e6edf3">24</text>
+  <text x="558.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">PUBLIC REPOS</text>
 </svg>
