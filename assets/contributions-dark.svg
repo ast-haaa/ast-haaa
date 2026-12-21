@@ -7,7 +7,7 @@
   </style>
   <rect x="1" y="1" width="758" height="206" rx="12" fill="#0d1117" stroke="#242c38"/>
   <text x="24" y="34" class="mono" font-size="10" fill="#8b949e" letter-spacing="1.2">CONTRIBUTION / 365 DAYS</text>
-  <text x="736" y="34" text-anchor="end" class="mono" font-size="10" fill="#e6edf3">233 in the last year</text>
+  <text x="736" y="34" text-anchor="end" class="mono" font-size="10" fill="#e6edf3">237 in the last year</text>
   <rect class="cell" x="54" y="64" width="9" height="9" rx="2" fill="#161b22"><title>2025-12-21: 0 contributions</title></rect>
   <rect class="cell" x="54" y="77" width="9" height="9" rx="2" fill="#161b22"><title>2025-12-22: 0 contributions</title></rect>
   <rect class="cell" x="54" y="90" width="9" height="9" rx="2" fill="#161b22"><title>2025-12-23: 0 contributions</title></rect>
@@ -61,7 +61,7 @@
   <text x="132" y="54" class="mono" font-size="8" fill="#8b949e">Feb</text>
   <rect class="cell" x="145" y="64" width="9" height="9" rx="2" fill="#161b22"><title>2026-02-08: 0 contributions</title></rect>
   <rect class="cell" x="145" y="77" width="9" height="9" rx="2" fill="#161b22"><title>2026-02-09: 0 contributions</title></rect>
-  <rect class="cell active" x="145" y="90" width="9" height="9" rx="2" fill="#006d32" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-0.364s"><title>2026-02-10: 6 contributions</title></rect>
+  <rect class="cell active" x="145" y="90" width="9" height="9" rx="2" fill="#0e4429" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-0.364s"><title>2026-02-10: 6 contributions</title></rect>
   <rect class="cell" x="145" y="103" width="9" height="9" rx="2" fill="#161b22"><title>2026-02-11: 0 contributions</title></rect>
   <rect class="cell" x="145" y="116" width="9" height="9" rx="2" fill="#161b22"><title>2026-02-12: 0 contributions</title></rect>
   <rect class="cell" x="145" y="129" width="9" height="9" rx="2" fill="#161b22"><title>2026-02-13: 0 contributions</title></rect>
@@ -320,11 +320,11 @@
   <rect class="cell" x="600" y="129" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-16: 0 contributions</title></rect>
   <rect class="cell active" x="600" y="142" width="9" height="9" rx="2" fill="#39d353" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-2.545s"><title>2026-10-17: 23 contributions</title></rect>
   <rect class="cell active" x="613" y="64" width="9" height="9" rx="2" fill="#0e4429" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-2.727s"><title>2026-10-18: 3 contributions</title></rect>
-  <rect class="cell active" x="613" y="77" width="9" height="9" rx="2" fill="#006d32" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-2.909s"><title>2026-10-19: 6 contributions</title></rect>
+  <rect class="cell active" x="613" y="77" width="9" height="9" rx="2" fill="#0e4429" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-2.909s"><title>2026-10-19: 6 contributions</title></rect>
   <rect class="cell" x="613" y="90" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-20: 0 contributions</title></rect>
   <rect class="cell" x="613" y="103" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-21: 0 contributions</title></rect>
   <rect class="cell" x="613" y="116" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-22: 0 contributions</title></rect>
-  <rect class="cell active" x="613" y="129" width="9" height="9" rx="2" fill="#006d32" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-3.091s"><title>2026-10-23: 6 contributions</title></rect>
+  <rect class="cell active" x="613" y="129" width="9" height="9" rx="2" fill="#0e4429" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-3.091s"><title>2026-10-23: 6 contributions</title></rect>
   <rect class="cell active" x="613" y="142" width="9" height="9" rx="2" fill="#26a641" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-3.273s"><title>2026-10-24: 14 contributions</title></rect>
   <rect class="cell" x="626" y="64" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-25: 0 contributions</title></rect>
   <rect class="cell" x="626" y="77" width="9" height="9" rx="2" fill="#161b22"><title>2026-10-26: 0 contributions</title></rect>
@@ -381,10 +381,11 @@
   <rect class="cell" x="717" y="77" width="9" height="9" rx="2" fill="#161b22"><title>2026-12-14: 0 contributions</title></rect>
   <rect class="cell" x="717" y="90" width="9" height="9" rx="2" fill="#161b22"><title>2026-12-15: 0 contributions</title></rect>
   <rect class="cell active" x="717" y="103" width="9" height="9" rx="2" fill="#006d32" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.091s"><title>2026-12-16: 7 contributions</title></rect>
-  <rect class="cell active" x="717" y="116" width="9" height="9" rx="2" fill="#39d353" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.273s"><title>2026-12-17: 17 contributions</title></rect>
+  <rect class="cell active" x="717" y="116" width="9" height="9" rx="2" fill="#26a641" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.273s"><title>2026-12-17: 17 contributions</title></rect>
   <rect class="cell active" x="717" y="129" width="9" height="9" rx="2" fill="#26a641" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.455s"><title>2026-12-18: 15 contributions</title></rect>
   <rect class="cell active" x="717" y="142" width="9" height="9" rx="2" fill="#0e4429" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.636s"><title>2026-12-19: 1 contributions</title></rect>
-  <rect class="cell active" x="730" y="64" width="9" height="9" rx="2" fill="#39d353" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.818s"><title>2026-12-20: 20 contributions</title></rect>
+  <rect class="cell active" x="730" y="64" width="9" height="9" rx="2" fill="#39d353" stroke="#79c0ff" stroke-width=".5" style="animation-delay:-7.818s"><title>2026-12-20: 24 contributions</title></rect>
+  <rect class="cell" x="730" y="77" width="9" height="9" rx="2" fill="#161b22"><title>2026-12-21: 0 contributions</title></rect>
   <text x="54" y="190" class="mono" font-size="8" fill="#8b949e">LESS</text>
   <rect x="88" y="182" width="9" height="9" rx="2" fill="#161b22"/>
   <rect x="101" y="182" width="9" height="9" rx="2" fill="#0e4429"/>

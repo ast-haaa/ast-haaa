@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 118" width="760" height="118" role="img" aria-label="GitHub development activity">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 178" width="760" height="178" role="img" aria-label="GitHub development activity">
   <style>
     .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
     .mono{font-family:"JetBrains Mono","SFMono-Regular",Consolas,Menlo,monospace}
   </style>
-  <rect x="1" y="1" width="758" height="116" rx="12" fill="#0d1117" stroke="#242c38"/>
+  <rect x="1" y="1" width="758" height="176" rx="12" fill="#0d1117" stroke="#242c38"/>
   <text x="24" y="34" class="mono" font-size="9.5" fill="#8b949e" letter-spacing="1.2">DEVELOPMENT / ACTIVITY</text>
-  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="#8b949e">UPDATED 2026-12-20</text>
-  <text x="24.0" y="79" class="sans" font-size="29" font-weight="700" fill="#39d353">233</text>
+  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="#8b949e">UPDATED 2026-12-21</text>
+  <text x="24.0" y="79" class="sans" font-size="29" font-weight="700" fill="#39d353">237</text>
   <text x="24.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">365 DAYS</text>
   <line x1="202.0" y1="55" x2="202.0" y2="96" stroke="#242c38" stroke-width="1"/>
   <text x="202.0" y="79" class="sans" font-size="29" font-weight="700" fill="#e6edf3">5</text>
@@ -17,4 +17,26 @@
   <line x1="558.0" y1="55" x2="558.0" y2="96" stroke="#242c38" stroke-width="1"/>
   <text x="558.0" y="79" class="sans" font-size="29" font-weight="700" fill="#e6edf3">24</text>
   <text x="558.0" y="99" class="mono" font-size="8.5" fill="#8b949e" letter-spacing=".7">PUBLIC REPOS</text>
+  <line x1="24" y1="112" x2="736" y2="112" stroke="#242c38" stroke-width="1"/>
+  <text x="24" y="131" class="mono" font-size="8" fill="#8b949e" letter-spacing=".8">LANGUAGES</text>
+  <rect x="106.0" y="124" width="270.9" height="7" rx="3.5" fill="#3178c6"/>
+  <rect x="376.9" y="124" width="207.3" height="7" rx="3.5" fill="#3572a5"/>
+  <rect x="584.2" y="124" width="47.9" height="7" rx="3.5" fill="#e3a857"/>
+  <rect x="632.0" y="124" width="46.6" height="7" rx="3.5" fill="#f1e05a"/>
+  <rect x="678.7" y="124" width="26.5" height="7" rx="3.5" fill="#663399"/>
+  <circle cx="106" cy="155" r="2.5" fill="#3178c6"/>
+  <text x="113" y="158" class="sans" font-size="8.5" fill="#e6edf3">TypeScript</text>
+  <text x="113" y="169" class="mono" font-size="7.5" fill="#8b949e">43.0%</text>
+  <circle cx="218" cy="155" r="2.5" fill="#3572a5"/>
+  <text x="225" y="158" class="sans" font-size="8.5" fill="#e6edf3">Python</text>
+  <text x="225" y="169" class="mono" font-size="7.5" fill="#8b949e">32.9%</text>
+  <circle cx="330" cy="155" r="2.5" fill="#e3a857"/>
+  <text x="337" y="158" class="sans" font-size="8.5" fill="#e6edf3">Java</text>
+  <text x="337" y="169" class="mono" font-size="7.5" fill="#8b949e">7.6%</text>
+  <circle cx="442" cy="155" r="2.5" fill="#f1e05a"/>
+  <text x="449" y="158" class="sans" font-size="8.5" fill="#e6edf3">JavaScript</text>
+  <text x="449" y="169" class="mono" font-size="7.5" fill="#8b949e">7.4%</text>
+  <circle cx="554" cy="155" r="2.5" fill="#663399"/>
+  <text x="561" y="158" class="sans" font-size="8.5" fill="#e6edf3">CSS</text>
+  <text x="561" y="169" class="mono" font-size="7.5" fill="#8b949e">4.2%</text>
 </svg>
