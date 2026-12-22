@@ -1,21 +1,21 @@
 {
   "username": "ast-haaa",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "public_repos": 24,
   "owned_repos": 23,
   "active_repos_year": 23,
   "since_label": "Oct 2024",
   "total_languages": 10,
-  "all_time_total": 254,
-  "rolling_total": 237,
-  "active_days_rolling": 44,
-  "daily_avg_rolling": 0.6475409836065574,
+  "all_time_total": 258,
+  "rolling_total": 241,
+  "active_days_rolling": 46,
+  "daily_avg_rolling": 0.6566757493188011,
   "best_day_count": 24,
   "best_day_label": "Dec 20",
-  "current_streak": 5,
-  "current_streak_span": "Dec 16 \u2013 Dec 20",
+  "current_streak": 7,
+  "current_streak_span": "Dec 16 \u2013 Dec 22",
   "longest_streak": 7,
-  "longest_streak_span": "Nov 24 \u2013 Nov 30",
+  "longest_streak_span": "Dec 16 \u2013 Dec 22",
   "months": [
     {
       "key": "2026-01",
@@ -75,20 +75,20 @@
     {
       "key": "2026-12",
       "label": "Dec",
-      "count": 65
+      "count": 69
     }
   ],
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 3335542,
+      "bytes": 3343985,
       "pct": 43.0,
       "color": "#3178c6"
     },
     {
       "name": "Python",
       "bytes": 2553186,
-      "pct": 32.9,
+      "pct": 32.8,
       "color": "#3572a5"
     },
     {
@@ -99,14 +99,14 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 571492,
+      "bytes": 576453,
       "pct": 7.4,
       "color": "#f1e05a"
     },
     {
       "name": "CSS",
       "bytes": 322232,
-      "pct": 4.2,
+      "pct": 4.1,
       "color": "#663399"
     },
     {
@@ -1944,8 +1944,13 @@
     },
     {
       "date": "2026-12-21",
-      "count": 0,
-      "level": 0
+      "count": 3,
+      "level": 1
+    },
+    {
+      "date": "2026-12-22",
+      "count": 1,
+      "level": 1
     }
   ]
 }
