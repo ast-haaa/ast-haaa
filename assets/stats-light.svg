@@ -5,11 +5,11 @@
   </style>
   <rect x="1" y="1" width="758" height="176" rx="12" fill="#ffffff" stroke="#d8dee4"/>
   <text x="24" y="34" class="mono" font-size="9.5" fill="#57606a" letter-spacing="1.2">DEVELOPMENT / ACTIVITY</text>
-  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="#57606a">UPDATED 2026-12-24</text>
+  <text x="736" y="34" text-anchor="end" class="mono" font-size="8.5" fill="#57606a">UPDATED 2026-12-25</text>
   <text x="24.0" y="79" class="sans" font-size="29" font-weight="700" fill="#1a7f37">242</text>
   <text x="24.0" y="99" class="mono" font-size="8.5" fill="#57606a" letter-spacing=".7">365 DAYS</text>
   <line x1="202.0" y1="55" x2="202.0" y2="96" stroke="#d8dee4" stroke-width="1"/>
-  <text x="202.0" y="79" class="sans" font-size="29" font-weight="700" fill="#1f2328">8</text>
+  <text x="202.0" y="79" class="sans" font-size="29" font-weight="700" fill="#1f2328">0</text>
   <text x="202.0" y="99" class="mono" font-size="8.5" fill="#57606a" letter-spacing=".7">CURRENT STREAK</text>
   <line x1="380.0" y1="55" x2="380.0" y2="96" stroke="#d8dee4" stroke-width="1"/>
   <text x="380.0" y="79" class="sans" font-size="29" font-weight="700" fill="#1f2328">8</text>
