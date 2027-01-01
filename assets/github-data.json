@@ -1,6 +1,6 @@
 {
   "username": "ast-haaa",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "public_repos": 25,
   "owned_repos": 24,
   "active_repos_year": 24,
@@ -9,7 +9,7 @@
   "all_time_total": 274,
   "rolling_total": 255,
   "active_days_rolling": 50,
-  "daily_avg_rolling": 0.6910569105691057,
+  "daily_avg_rolling": 0.6891891891891891,
   "best_day_count": 24,
   "best_day_label": "Dec 20",
   "current_streak": 1,
@@ -17,11 +17,6 @@
   "longest_streak": 9,
   "longest_streak_span": "Dec 16 \u2013 Dec 24",
   "months": [
-    {
-      "key": "2026-01",
-      "label": "Jan",
-      "count": 2
-    },
     {
       "key": "2026-02",
       "label": "Feb",
@@ -76,6 +71,11 @@
       "key": "2026-12",
       "label": "Dec",
       "count": 84
+    },
+    {
+      "key": "2027-01",
+      "label": "Jan",
+      "count": 0
     }
   ],
   "languages": [
@@ -1961,6 +1961,11 @@
       "date": "2026-12-31",
       "count": 1,
       "level": 1
+    },
+    {
+      "date": "2027-01-01",
+      "count": 0,
+      "level": 0
     }
   ]
 }
